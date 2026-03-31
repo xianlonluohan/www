@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimal-ui">
+    <title>example</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" crossorigin="anonymous">
+    <script src="https://unpkg.com/mermaid@8.7.0/dist/mermaid.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex/dist/contrib/mathtex-script-type.min.js" defer></script>
+    <style>
+        /* 全局强制使用 Sarasa Fixed SC 字体，覆盖所有元素 */
+* {
+    font-family: "Sarasa Fixed SC", monospace !important;
+}
+
+/* 保留 Emoji 的 fallback，确保 emoji 正常显示 */
+body,
+.markdown-body {
+    font-family: "Sarasa Fixed SC", monospace, "Apple Color Emoji", "Segoe UI Emoji" !important;
+}
+
+body {
+    box-sizing: border-box;
+    min-width: 200px;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 45px;
+    text-align: justify;
+    hyphens: auto;
+}
+
+.markdown-body {
+    -ms-text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+    line-height: 1.5;
+    color: #24292e;
+    font-size: 16px;
+    word-wrap: break-word;
+    text-align: justify;
+    hyphens: auto;
+}
+
+/* 标题左对齐（不两端对齐） */
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+    text-align: left;
+}
+
+/* 表格表头强制左对齐 */
+.markdown-body table th {
+    text-align: left !important;
+}
+
+/* 代码高亮：注释颜色改为浅灰色 */
+.highlight .c,
+.highlight .c1,
+.highlight .cm,
+.highlight .cp,
+.highlight .cpf,
+.highlight .cs {
+    color: #8b949e !important;
+    font-style: italic;
+}
+
+/* 引用块边框颜色（蓝色） */
+.markdown-body blockquote {
+    border-left-color: #94cfeb !important;
+}
+
+/* 图片链接无边框 */
+a img {
+    border: none;
+}
+
+/* 打印样式：移除 body 边距（由 PDF margin 控制），链接保持可读 */
+@media print {
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    a {
+        text-decoration: none;
+        color: #0366d6;
+    }
+}
+
+/* 代码块容器：隐藏溢出内容，不显示滚动条 */
+.markdown-body pre,
+.markdown-body .highlight pre {
+    overflow: hidden !important;
+}
+
+/* 代码块内容：强制不换行，超出部分隐藏 */
+.markdown-body pre code {
+    white-space: pre !important;
+    overflow-x: hidden !important;
+    word-break: normal !important;
+    display: block;
+    /* 确保块级，便于控制宽度 */
+}
+
+/* 其余样式保持原样（只保留布局、颜色等，字体已全局覆盖） */
+.markdown-body .octicon {
+    display: inline-block;
+    fill: currentColor;
+    vertical-align: text-bottom;
+}
+
+.markdown-body .anchor {
+    float: left;
+    line-height: 1;
+    margin-left: -20px;
+    padding-right: 4px;
+}
+
+.markdown-body .anchor:focus {
+    outline: none;
+}
+
+.markdown-body h1 .octicon-link,
+.markdown-body h2 .octicon-link,
+.markdown-body h3 .octicon-link,
+.markdown-body h4 .octicon-link,
+.markdown-body h5 .octicon-link,
+.markdown-body h6 .octicon-link {
+    color: #1b1f23;
+    vertical-align: middle;
+    visibility: hidden;
+}
+
+.markdown-body h1:hover .anchor,
+.markdown-body h2:hover .anchor,
+.markdown-body h3:hover .anchor,
+.markdown-body h4:hover .anchor,
+.markdown-body h5:hover .anchor,
+.markdown-body h6:hover .anchor {
+    text-decoration: none;
+}
+
+.markdown-body h1:hover .anchor .octicon-link,
+.markdown-body h2:hover .anchor .octicon-link,
+.markdown-body h3:hover .anchor .octicon-link,
+.markdown-body h4:hover .anchor .octicon-link,
+.markdown-body h5:hover .anchor .octicon-link,
+.markdown-body h6:hover .anchor .octicon-link {
+    visibility: visible;
+}
+
+.markdown-body h1:hover .anchor .octicon-link:before,
+.markdown-body h2:hover .anchor .octicon-link:before,
+.markdown-body h3:hover .anchor .octicon-link:before,
+.markdown-body h4:hover .anchor .octicon-link:before,
+.markdown-body h5:hover .anchor .octicon-link:before,
+.markdown-body h6:hover .anchor .octicon-link:before {
+    width: 16px;
+    height: 16px;
+    content: ' ';
+    display: inline-block;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' version='1.1' width='16' height='16' aria-hidden='true'%3E%3Cpath fill-rule='evenodd' d='M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.markdown-body details {
+    display: block;
+}
+
+.markdown-body summary {
+    display: list-item;
+}
+
+.markdown-body a {
+    background-color: initial;
+}
+
+.markdown-body a:active,
+.markdown-body a:hover {
+    outline-width: 0;
+}
+
+.markdown-body strong {
+    font-weight: inherit;
+    font-weight: bolder;
+}
+
+.markdown-body h1 {
+    font-size: 2em;
+    margin: .67em 0;
+}
+
+.markdown-body img {
+    border-style: none;
+}
+
+.markdown-body hr {
+    box-sizing: initial;
+    height: 0;
+    overflow: visible;
+}
+
+.markdown-body input {
+    font: inherit;
+    margin: 0;
+}
+
+.markdown-body input {
+    overflow: visible;
+}
+
+.markdown-body [type=checkbox] {
+    box-sizing: border-box;
+    padding: 0;
+}
+
+.markdown-body * {
+    box-sizing: border-box;
+}
+
+.markdown-body input {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.markdown-body a {
+    color: #0366d6;
+    text-decoration: none;
+}
+
+.markdown-body a:hover {
+    text-decoration: underline;
+}
+
+.markdown-body strong {
+    font-weight: 600;
+}
+
+.markdown-body hr {
+    height: 0;
+    margin: 15px 0;
+    overflow: hidden;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #dfe2e5;
+}
+
+.markdown-body hr:after,
+.markdown-body hr:before {
+    display: table;
+    content: "";
+}
+
+.markdown-body hr:after {
+    clear: both;
+}
+
+.markdown-body table {
+    border-spacing: 0;
+    border-collapse: collapse;
+}
+
+.markdown-body td,
+.markdown-body th {
+    padding: 0;
+}
+
+.markdown-body details summary {
+    cursor: pointer;
+}
+
+.markdown-body kbd {
+    display: inline-block;
+    padding: 3px 5px;
+    line-height: 10px;
+    color: #444d56;
+    vertical-align: middle;
+    background-color: #fafbfc;
+    border: 1px solid #d1d5da;
+    border-radius: 3px;
+    box-shadow: inset 0 -1px 0 #d1d5da;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.markdown-body h1 {
+    font-size: 32px;
+}
+
+.markdown-body h1,
+.markdown-body h2 {
+    font-weight: 600;
+}
+
+.markdown-body h2 {
+    font-size: 24px;
+}
+
+.markdown-body h3 {
+    font-size: 20px;
+}
+
+.markdown-body h3,
+.markdown-body h4 {
+    font-weight: 600;
+}
+
+.markdown-body h4 {
+    font-size: 16px;
+}
+
+.markdown-body h5 {
+    font-size: 14px;
+}
+
+.markdown-body h5,
+.markdown-body h6 {
+    font-weight: 600;
+}
+
+.markdown-body h6 {
+    font-size: 12px;
+}
+
+.markdown-body p {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.markdown-body blockquote {
+    margin: 0;
+}
+
+.markdown-body ol,
+.markdown-body ul {
+    padding-left: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.markdown-body ol ol,
+.markdown-body ul ol {
+    list-style-type: lower-roman;
+}
+
+.markdown-body ol ol ol,
+.markdown-body ol ul ol,
+.markdown-body ul ol ol,
+.markdown-body ul ul ol {
+    list-style-type: lower-alpha;
+}
+
+.markdown-body dd {
+    margin-left: 0;
+}
+
+.markdown-body pre {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.markdown-body input::-webkit-inner-spin-button,
+.markdown-body input::-webkit-outer-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.markdown-body :checked+.radio-label {
+    position: relative;
+    z-index: 1;
+    border-color: #0366d6;
+}
+
+.markdown-body .border {
+    border: 1px solid #e1e4e8 !important;
+}
+
+.markdown-body .border-0 {
+    border: 0 !important;
+}
+
+.markdown-body .border-bottom {
+    border-bottom: 1px solid #e1e4e8 !important;
+}
+
+.markdown-body .rounded-1 {
+    border-radius: 3px !important;
+}
+
+.markdown-body .bg-white {
+    background-color: #fff !important;
+}
+
+.markdown-body .bg-gray-light {
+    background-color: #fafbfc !important;
+}
+
+.markdown-body .text-gray-light {
+    color: #6a737d !important;
+}
+
+.markdown-body .mb-0 {
+    margin-bottom: 0 !important;
+}
+
+.markdown-body .my-2 {
+    margin-top: 8px !important;
+    margin-bottom: 8px !important;
+}
+
+.markdown-body .pl-0 {
+    padding-left: 0 !important;
+}
+
+.markdown-body .py-0 {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.markdown-body .pl-1 {
+    padding-left: 4px !important;
+}
+
+.markdown-body .pl-2 {
+    padding-left: 8px !important;
+}
+
+.markdown-body .py-2 {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+}
+
+.markdown-body .pl-3,
+.markdown-body .px-3 {
+    padding-left: 16px !important;
+}
+
+.markdown-body .px-3 {
+    padding-right: 16px !important;
+}
+
+.markdown-body .pl-4 {
+    padding-left: 24px !important;
+}
+
+.markdown-body .pl-5 {
+    padding-left: 32px !important;
+}
+
+.markdown-body .pl-6 {
+    padding-left: 40px !important;
+}
+
+.markdown-body .f6 {
+    font-size: 12px !important;
+}
+
+.markdown-body .lh-condensed {
+    line-height: 1.25 !important;
+}
+
+.markdown-body .text-bold {
+    font-weight: 600 !important;
+}
+
+.markdown-body .pl-c {
+    color: #6a737d;
+}
+
+.markdown-body .pl-c1,
+.markdown-body .pl-s .pl-v {
+    color: #005cc5;
+}
+
+.markdown-body .pl-e,
+.markdown-body .pl-en {
+    color: #6f42c1;
+}
+
+.markdown-body .pl-s .pl-s1,
+.markdown-body .pl-smi {
+    color: #24292e;
+}
+
+.markdown-body .pl-ent {
+    color: #22863a;
+}
+
+.markdown-body .pl-k {
+    color: #d73a49;
+}
+
+.markdown-body .pl-pds,
+.markdown-body .pl-s,
+.markdown-body .pl-s .pl-pse .pl-s1,
+.markdown-body .pl-sr,
+.markdown-body .pl-sr .pl-cce,
+.markdown-body .pl-sr .pl-sra,
+.markdown-body .pl-sr .pl-sre {
+    color: #032f62;
+}
+
+.markdown-body .pl-smw,
+.markdown-body .pl-v {
+    color: #e36209;
+}
+
+.markdown-body .pl-bu {
+    color: #b31d28;
+}
+
+.markdown-body .pl-ii {
+    color: #fafbfc;
+    background-color: #b31d28;
+}
+
+.markdown-body .pl-c2 {
+    color: #fafbfc;
+    background-color: #d73a49;
+}
+
+.markdown-body .pl-c2:before {
+    content: "^M";
+}
+
+.markdown-body .pl-sr .pl-cce {
+    font-weight: 700;
+    color: #22863a;
+}
+
+.markdown-body .pl-ml {
+    color: #735c0f;
+}
+
+.markdown-body .pl-mh,
+.markdown-body .pl-mh .pl-en,
+.markdown-body .pl-ms {
+    font-weight: 700;
+    color: #005cc5;
+}
+
+.markdown-body .pl-mi {
+    font-style: italic;
+    color: #24292e;
+}
+
+.markdown-body .pl-mb {
+    font-weight: 700;
+    color: #24292e;
+}
+
+.markdown-body .pl-md {
+    color: #b31d28;
+    background-color: #ffeef0;
+}
+
+.markdown-body .pl-mi1 {
+    color: #22863a;
+    background-color: #f0fff4;
+}
+
+.markdown-body .pl-mc {
+    color: #e36209;
+    background-color: #ffebda;
+}
+
+.markdown-body .pl-mi2 {
+    color: #f6f8fa;
+    background-color: #005cc5;
+}
+
+.markdown-body .pl-mdr {
+    font-weight: 700;
+    color: #6f42c1;
+}
+
+.markdown-body .pl-ba {
+    color: #586069;
+}
+
+.markdown-body .pl-sg {
+    color: #959da5;
+}
+
+.markdown-body .pl-corl {
+    text-decoration: underline;
+    color: #032f62;
+}
+
+.markdown-body .mb-0 {
+    margin-bottom: 0 !important;
+}
+
+.markdown-body .my-2 {
+    margin-bottom: 8px !important;
+}
+
+.markdown-body .my-2 {
+    margin-top: 8px !important;
+}
+
+.markdown-body .pl-0 {
+    padding-left: 0 !important;
+}
+
+.markdown-body .py-0 {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.markdown-body .pl-1 {
+    padding-left: 4px !important;
+}
+
+.markdown-body .pl-2 {
+    padding-left: 8px !important;
+}
+
+.markdown-body .py-2 {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+}
+
+.markdown-body .pl-3 {
+    padding-left: 16px !important;
+}
+
+.markdown-body .pl-4 {
+    padding-left: 24px !important;
+}
+
+.markdown-body .pl-5 {
+    padding-left: 32px !important;
+}
+
+.markdown-body .pl-6 {
+    padding-left: 40px !important;
+}
+
+.markdown-body .pl-7 {
+    padding-left: 48px !important;
+}
+
+.markdown-body .pl-8 {
+    padding-left: 64px !important;
+}
+
+.markdown-body .pl-9 {
+    padding-left: 80px !important;
+}
+
+.markdown-body .pl-10 {
+    padding-left: 96px !important;
+}
+
+.markdown-body .pl-11 {
+    padding-left: 112px !important;
+}
+
+.markdown-body .pl-12 {
+    padding-left: 128px !important;
+}
+
+.markdown-body hr {
+    border-bottom-color: #eee;
+}
+
+.markdown-body:after,
+.markdown-body:before {
+    display: table;
+    content: "";
+}
+
+.markdown-body:after {
+    clear: both;
+}
+
+.markdown-body>:first-child {
+    margin-top: 0 !important;
+}
+
+.markdown-body>:last-child {
+    margin-bottom: 0 !important;
+}
+
+.markdown-body a:not([href]) {
+    color: inherit;
+    text-decoration: none;
+}
+
+.markdown-body blockquote,
+.markdown-body details,
+.markdown-body dl,
+.markdown-body ol,
+.markdown-body p,
+.markdown-body pre,
+.markdown-body table,
+.markdown-body ul {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.markdown-body hr {
+    height: .25em;
+    padding: 0;
+    margin: 24px 0;
+    background-color: #e1e4e8;
+    border: 0;
+}
+
+.markdown-body blockquote {
+    padding: 0 1em;
+    color: #6a737d;
+    border-left: .25em solid #0366d6;
+}
+
+.markdown-body blockquote>:first-child {
+    margin-top: 0;
+}
+
+.markdown-body blockquote>:last-child {
+    margin-bottom: 0;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+    margin-top: 24px;
+    margin-bottom: 16px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.markdown-body h1 {
+    font-size: 2em;
+}
+
+.markdown-body h1,
+.markdown-body h2 {
+    padding-bottom: .3em;
+    border-bottom: 1px solid #eaecef;
+}
+
+.markdown-body h2 {
+    font-size: 1.5em;
+}
+
+.markdown-body h3 {
+    font-size: 1.25em;
+}
+
+.markdown-body h4 {
+    font-size: 1em;
+}
+
+.markdown-body h5 {
+    font-size: .875em;
+}
+
+.markdown-body h6 {
+    font-size: .85em;
+    color: #6a737d;
+}
+
+.markdown-body ol,
+.markdown-body ul {
+    padding-left: 2em;
+}
+
+.markdown-body ol ol,
+.markdown-body ol ul,
+.markdown-body ul ol,
+.markdown-body ul ul {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.markdown-body li {
+    word-wrap: break-all;
+}
+
+.markdown-body li>p {
+    margin-top: 16px;
+}
+
+.markdown-body li+li {
+    margin-top: .25em;
+}
+
+.markdown-body dl {
+    padding: 0;
+}
+
+.markdown-body dl dt {
+    padding: 0;
+    margin-top: 16px;
+    font-size: 1em;
+    font-style: italic;
+    font-weight: 600;
+}
+
+.markdown-body dl dd {
+    padding: 0 16px;
+    margin-bottom: 16px;
+}
+
+.markdown-body table {
+    display: block;
+    width: 100%;
+    overflow: auto;
+}
+
+.markdown-body table th {
+    font-weight: 600;
+}
+
+.markdown-body table td,
+.markdown-body table th {
+    padding: 6px 13px;
+    border: 1px solid #dfe2e5;
+}
+
+.markdown-body table tr {
+    background-color: #fff;
+    border-top: 1px solid #c6cbd1;
+}
+
+.markdown-body table tr:nth-child(2n) {
+    background-color: #f6f8fa;
+}
+
+.markdown-body img {
+    max-width: 100%;
+    box-sizing: initial;
+    background-color: #fff;
+}
+
+.markdown-body img[align=right] {
+    padding-left: 20px;
+}
+
+.markdown-body img[align=left] {
+    padding-right: 20px;
+}
+
+.markdown-body code {
+    padding: .2em .4em;
+    margin: 0;
+    font-size: 85%;
+    background-color: rgba(27, 31, 35, .05);
+    border-radius: 3px;
+}
+
+.markdown-body pre {
+    word-wrap: normal;
+}
+
+.markdown-body pre>code {
+    padding: 0;
+    margin: 0;
+    font-size: 100%;
+    word-break: normal;
+    white-space: pre;
+    background: transparent;
+    border: 0;
+}
+
+.markdown-body .highlight {
+    margin-bottom: 16px;
+}
+
+.markdown-body .highlight pre {
+    margin-bottom: 0;
+    word-break: normal;
+}
+
+.markdown-body .highlight pre,
+.markdown-body pre {
+    padding: 16px;
+    overflow: auto;
+    font-size: 85%;
+    line-height: 1.45;
+    background-color: #f6f8fa;
+    border-radius: 3px;
+}
+
+.markdown-body pre code {
+    display: inline;
+    max-width: auto;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    line-height: inherit;
+    word-wrap: normal;
+    background-color: initial;
+    border: 0;
+}
+
+.markdown-body .commit-tease-sha {
+    font-size: 90%;
+    color: #444d56;
+}
+
+.markdown-body .full-commit .btn-outline:not(:disabled):hover {
+    color: #005cc5;
+    border-color: #005cc5;
+}
+
+.markdown-body .blob-wrapper {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.markdown-body .blob-wrapper-embedded {
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.markdown-body .blob-num {
+    width: 1%;
+    min-width: 50px;
+    padding-right: 10px;
+    padding-left: 10px;
+    font-size: 12px;
+    line-height: 20px;
+    color: rgba(27, 31, 35, .3);
+    text-align: right;
+    white-space: nowrap;
+    vertical-align: top;
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.markdown-body .blob-num:hover {
+    color: rgba(27, 31, 35, .6);
+}
+
+.markdown-body .blob-num:before {
+    content: attr(data-line-number);
+}
+
+.markdown-body .blob-code {
+    position: relative;
+    padding-right: 10px;
+    padding-left: 10px;
+    line-height: 20px;
+    vertical-align: top;
+}
+
+.markdown-body .blob-code-inner {
+    overflow: visible;
+    font-size: 12px;
+    color: #24292e;
+    word-wrap: normal;
+    white-space: pre;
+}
+
+.markdown-body .pl-token.active,
+.markdown-body .pl-token:hover {
+    cursor: pointer;
+    background: #ffea7f;
+}
+
+.markdown-body .tab-size[data-tab-size="1"] {
+    -moz-tab-size: 1;
+    tab-size: 1;
+}
+
+.markdown-body .tab-size[data-tab-size="2"] {
+    -moz-tab-size: 2;
+    tab-size: 2;
+}
+
+.markdown-body .tab-size[data-tab-size="3"] {
+    -moz-tab-size: 3;
+    tab-size: 3;
+}
+
+.markdown-body .tab-size[data-tab-size="4"] {
+    -moz-tab-size: 4;
+    tab-size: 4;
+}
+
+.markdown-body .tab-size[data-tab-size="5"] {
+    -moz-tab-size: 5;
+    tab-size: 5;
+}
+
+.markdown-body .tab-size[data-tab-size="6"] {
+    -moz-tab-size: 6;
+    tab-size: 6;
+}
+
+.markdown-body .tab-size[data-tab-size="7"] {
+    -moz-tab-size: 7;
+    tab-size: 7;
+}
+
+.markdown-body .tab-size[data-tab-size="8"] {
+    -moz-tab-size: 8;
+    tab-size: 8;
+}
+
+.markdown-body .tab-size[data-tab-size="9"] {
+    -moz-tab-size: 9;
+    tab-size: 9;
+}
+
+.markdown-body .tab-size[data-tab-size="10"] {
+    -moz-tab-size: 10;
+    tab-size: 10;
+}
+
+.markdown-body .tab-size[data-tab-size="11"] {
+    -moz-tab-size: 11;
+    tab-size: 11;
+}
+
+.markdown-body .tab-size[data-tab-size="12"] {
+    -moz-tab-size: 12;
+    tab-size: 12;
+}
+
+.markdown-body .task-list-item {
+    list-style-type: none;
+}
+
+.markdown-body .task-list-item+.task-list-item {
+    margin-top: 3px;
+}
+
+.markdown-body .task-list-item input {
+    margin: 0 .2em .25em -1.6em;
+    vertical-align: middle;
+}
+
+/*以下为新增*/
+.markdown-body .checklist {
+    list-style-type: none;
+}
+
+.markdown-body .checklist+.checklist {
+    margin-top: 3px;
+}
+
+.markdown-body .checklist input {
+    margin: 0 .2em .25em -1.6em;
+    vertical-align: middle;
+}
+
+.markdown-body .task-list-item {
+    list-style-type: none !important;
+}
+
+.markdown-body .task-list-item input[type="checkbox"] {
+    margin: 0 4px 0.25em -20px;
+    vertical-align: middle;
+}
+
+[data-linenos]:before {
+    content: attr(data-linenos);
+}
+
+.highlight .hll {
+    background-color: #ffffcc
+}
+
+.highlight {
+    background: #f8f8f8;
+}
+
+.highlight .err {
+    border: 1px solid #FF0000
+}
+
+.highlight .k {
+    color: #008000;
+    font-weight: bold
+}
+
+.highlight .o {
+    color: #666666
+}
+
+.highlight .gd {
+    color: #A00000
+}
+
+.highlight .ge {
+    font-style: italic
+}
+
+.highlight .gr {
+    color: #FF0000
+}
+
+.highlight .gh {
+    color: #000080;
+    font-weight: bold
+}
+
+.highlight .gi {
+    color: #00A000
+}
+
+.highlight .go {
+    color: #888888
+}
+
+.highlight .gp {
+    color: #000080;
+    font-weight: bold
+}
+
+.highlight .gs {
+    font-weight: bold
+}
+
+.highlight .gu {
+    color: #800080;
+    font-weight: bold
+}
+
+.highlight .gt {
+    color: #0044DD
+}
+
+.highlight .kc {
+    color: #008000;
+    font-weight: bold
+}
+
+.highlight .kd {
+    color: #008000;
+    font-weight: bold
+}
+
+.highlight .kn {
+    color: #008000;
+    font-weight: bold
+}
+
+.highlight .kp {
+    color: #008000
+}
+
+.highlight .kr {
+    color: #008000;
+    font-weight: bold
+}
+
+.highlight .kt {
+    color: #B00040
+}
+
+.highlight .m {
+    color: #666666
+}
+
+.highlight .s {
+    color: #BA2121
+}
+
+.highlight .na {
+    color: #7D9029
+}
+
+.highlight .nb {
+    color: #008000
+}
+
+.highlight .nc {
+    color: #0000FF;
+    font-weight: bold
+}
+
+.highlight .no {
+    color: #880000
+}
+
+.highlight .nd {
+    color: #AA22FF
+}
+
+.highlight .ni {
+    color: #999999;
+    font-weight: bold
+}
+
+.highlight .ne {
+    color: #D2413A;
+    font-weight: bold
+}
+
+.highlight .nf {
+    color: #0000FF
+}
+
+.highlight .nl {
+    color: #A0A000
+}
+
+.highlight .nn {
+    color: #0000FF;
+    font-weight: bold
+}
+
+.highlight .nt {
+    color: #008000;
+    font-weight: bold
+}
+
+.highlight .nv {
+    color: #19177C
+}
+
+.highlight .ow {
+    color: #AA22FF;
+    font-weight: bold
+}
+
+.highlight .w {
+    color: #bbbbbb
+}
+
+.highlight .mb {
+    color: #666666
+}
+
+.highlight .mf {
+    color: #666666
+}
+
+.highlight .mh {
+    color: #666666
+}
+
+.highlight .mi {
+    color: #666666
+}
+
+.highlight .mo {
+    color: #666666
+}
+
+.highlight .sa {
+    color: #BA2121
+}
+
+.highlight .sb {
+    color: #BA2121
+}
+
+.highlight .sc {
+    color: #BA2121
+}
+
+.highlight .dl {
+    color: #BA2121
+}
+
+.highlight .sd {
+    color: #BA2121;
+    font-style: italic
+}
+
+.highlight .s2 {
+    color: #BA2121
+}
+
+.highlight .se {
+    color: #BB6622;
+    font-weight: bold
+}
+
+.highlight .sh {
+    color: #BA2121
+}
+
+.highlight .si {
+    color: #BB6688;
+    font-weight: bold
+}
+
+.highlight .sx {
+    color: #008000
+}
+
+.highlight .sr {
+    color: #BB6688
+}
+
+.highlight .s1 {
+    color: #BA2121
+}
+
+.highlight .ss {
+    color: #19177C
+}
+
+.highlight .bp {
+    color: #008000
+}
+
+.highlight .fm {
+    color: #0000FF
+}
+
+.highlight .vc {
+    color: #19177C
+}
+
+.highlight .vg {
+    color: #19177C
+}
+
+.highlight .vi {
+    color: #19177C
+}
+
+.highlight .vm {
+    color: #19177C
+}
+
+.highlight .il {
+    color: #666666
+}
+
+.highlight .cp {
+    color: #ff6600 !important;
+    /* 改为橙色 */
+    font-weight: bold;
+    /* 可加粗 */
+}
+
+.highlight .s,
+.highlight .s2,
+.highlight .sx {
+    color: #2c6e2c !important;
+    /* 绿色 */
+
+    color: #ff6600 !important;
+    /* 改为橙色 */
+    font-weight: bold;
+}
+    </style>
+</head>
+<body>
+    <article class="markdown-body">
+        <p><strong>markdown</strong></p>
+<h1 id="一级标题">一级标题<a class="headerlink" href="#一级标题" title="Permanent link"></a></h1>
+<p>这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题这是markdown的一级标题123</p>
+<h2 id="二级标题">二级标题<a class="headerlink" href="#二级标题" title="Permanent link"></a></h2>
+<p>这是markdown的二级标题</p>
+<h3 id="三级标题">三级标题<a class="headerlink" href="#三级标题" title="Permanent link"></a></h3>
+<p>这是markdown的三级标题</p>
+<h4 id="四级标题">四级标题<a class="headerlink" href="#四级标题" title="Permanent link"></a></h4>
+<p>这是markdown的四级标题</p>
+<h5 id="五级标题">五级标题<a class="headerlink" href="#五级标题" title="Permanent link"></a></h5>
+<p>这是markdown的五级标题</p>
+<h6 id="六级标题">六级标题<a class="headerlink" href="#六级标题" title="Permanent link"></a></h6>
+<p>这是markdown的六级标题</p>
+<h1 id="可选语法-一级标题">可选语法：一级标题<a class="headerlink" href="#可选语法-一级标题" title="Permanent link"></a></h1>
+<h2 id="可选语法-二级标题">可选语法：二级标题<a class="headerlink" href="#可选语法-二级标题" title="Permanent link"></a></h2>
+<p><strong>HTML</strong></p>
+<h1 id="这是html的一级标题">这是html的一级标题</h1>
+<p>这是html的一级标题</p>
+<h2 id="这是html的二级标题">这是html的二级标题</h2>
+<p>这是html的二级标题</p>
+<h3 id="这是html的三级标题">这是html的三级标题</h3>
+<p>这是html的三级标题</p>
+<h4 id="这是html的四级标题">这是html的四级标题</h4>
+<p>这是html的四级标题</p>
+<h5 id="这是html的五级标题">这是html的五级标题</h5>
+<p>这是html的五级标题</p>
+<h6 id="这是html的六级标题">这是html的六级标题</h6>
+<p>这是html的六级标题</p>
+<h1 id="段落">段落<a class="headerlink" href="#段落" title="Permanent link"></a></h1>
+<h2 id="markdown-段落">markdown 段落<a class="headerlink" href="#markdown-段落" title="Permanent link"></a></h2>
+<p>I really like using Markdown 段落段落.</p>
+<p>I think I'll use it to format all of my documents from now on 段落段落.</p>
+<h2 id="html-段落">HTML 段落<a class="headerlink" href="#html-段落" title="Permanent link"></a></h2>
+<p>I really like using Markdown段落段落.</p>
+<p>I think I'll use it to format all of my documents from now on段落段落.</p>
+<h1 id="换行语法">换行语法<a class="headerlink" href="#换行语法" title="Permanent link"></a></h1>
+<h2 id="markdown-换行语法">markdown 换行语法<a class="headerlink" href="#markdown-换行语法" title="Permanent link"></a></h2>
+<p>This is the first line.<br/>
+And this is the second line.</p>
+<h1 id="html-换行语法">html 换行语法<a class="headerlink" href="#html-换行语法" title="Permanent link"></a></h1>
+<p>This is the first line.<br/>
+And this is the second line.</p>
+<h1 id="强调语法">强调语法<a class="headerlink" href="#强调语法" title="Permanent link"></a></h1>
+<h2 id="markdown-强调语法">markdown 强调语法<a class="headerlink" href="#markdown-强调语法" title="Permanent link"></a></h2>
+<ul>
+<li>粗体</li>
+</ul>
+<p>I just love <strong>bold text</strong>.</p>
+<p>I just love <strong>bold text</strong>.</p>
+<p>Love<strong>is</strong>bold</p>
+<ul>
+<li>斜体</li>
+</ul>
+<p>Italicized text is the <em>cat's meow</em>.</p>
+<p>Italicized text is the <em>cat's meow</em>.</p>
+<p>A<em>cat</em>meow</p>
+<ul>
+<li>粗体（Bold）和斜体（Italic）</li>
+</ul>
+<p>This text is <strong><em>really important</em></strong>.</p>
+<p>This text is <strong><em>really important</em></strong>.</p>
+<p>This text is <strong><em>really important</em></strong>.</p>
+<p>This text is <strong><em>really important</em></strong>.</p>
+<p>This is really<strong><em>very</em></strong>important text.</p>
+<h2 id="html-强调语法">html 强调语法<a class="headerlink" href="#html-强调语法" title="Permanent link"></a></h2>
+<ul>
+<li>粗体</li>
+</ul>
+<p>I just love <strong>bold text</strong>.</p>
+<p>I just love <strong>bold text</strong>.</p>
+<p>Love<strong>is</strong>bold</p>
+<ul>
+<li>斜体</li>
+</ul>
+<p>Italicized text is the <em>cat's meow</em>.</p>
+<p>Italicized text is the <em>cat's meow</em>.</p>
+<p>A<em>cat</em>meow</p>
+<ul>
+<li>粗体（Bold）和斜体（Italic）</li>
+</ul>
+<p>This text is <strong><em>really important</em></strong>.</p>
+<p>This text is <strong><em>really important</em></strong>.</p>
+<p>This text is <strong><em>really important</em></strong>.</p>
+<p>This text is <strong><em>really important</em></strong>.</p>
+<p>This is really<strong><em>very</em></strong>important text.</p>
+<h1 id="引用语法">引用语法<a class="headerlink" href="#引用语法" title="Permanent link"></a></h1>
+<h2 id="markdown引用语法">markdown引用语法<a class="headerlink" href="#markdown引用语法" title="Permanent link"></a></h2>
+<p>单个段落引用</p>
+<blockquote>
+<p>Dorothy followed her through many of the beautiful rooms in her castle.</p>
+</blockquote>
+<p>多个段落引用</p>
+<blockquote>
+<p>Dorothy followed her through many of the beautiful rooms in her castle.</p>
+<p>The Witch bade her clean the pots and kettles and sweep the floor and keep the fire fed with wood.</p>
+</blockquote>
+<p>嵌套快引用</p>
+<blockquote>
+<p>Dorothy followed her through many of the beautiful rooms in her castle.</p>
+<blockquote>
+<p>The Witch bade her clean the pots and kettles and sweep the floor and keep the fire fed with wood.</p>
+</blockquote>
+</blockquote>
+<p>带有其他元素的快引用</p>
+<blockquote>
+<h4 id="the-quarterly-results-look-great">The quarterly results look great<a class="headerlink" href="#the-quarterly-results-look-great" title="Permanent link"></a></h4>
+<ul>
+<li>Revenue was off the chart.</li>
+<li>Profits were higher than ever.</li>
+</ul>
+<p><em>Everything</em> is going according to <strong>plan</strong>.</p>
+</blockquote>
+<h1 id="列表语法">列表语法<a class="headerlink" href="#列表语法" title="Permanent link"></a></h1>
+<h2 id="markdown-列表语法">markdown 列表语法<a class="headerlink" href="#markdown-列表语法" title="Permanent link"></a></h2>
+<p><strong>有序列表1</strong></p>
+<ol>
+<li>First item</li>
+<li>Second item</li>
+<li>Third item</li>
+<li>Fourth item</li>
+</ol>
+<p><strong>有序列表2</strong></p>
+<ol>
+<li>First item</li>
+<li>Second item</li>
+<li>Third item</li>
+<li>Fourth item</li>
+</ol>
+<p><strong>有序列表3</strong></p>
+<ol>
+<li>First item</li>
+<li>Second item</li>
+<li>Third item</li>
+<li>Fourth item</li>
+</ol>
+<p><strong>有序列表4</strong></p>
+<ol>
+<li>First item</li>
+<li>Second item</li>
+<li>Third item<ol>
+<li>Indented item</li>
+<li>Indented item</li>
+</ol>
+</li>
+<li>Fourth item</li>
+</ol>
+<p><strong>无序列表1</strong></p>
+<ul>
+<li>First item</li>
+<li>Second item</li>
+<li>Third item</li>
+<li>Fourth item</li>
+</ul>
+<p><strong>无序列表2</strong></p>
+<ul>
+<li>First item</li>
+<li>Second item</li>
+<li>Third item</li>
+<li>Fourth item</li>
+</ul>
+<p><strong>无序列表3</strong></p>
+<ul>
+<li>First item</li>
+<li>Second item</li>
+<li>Third item</li>
+<li>Fourth ite</li>
+</ul>
+<p><strong>无序列表4</strong></p>
+<ul>
+<li>First item</li>
+<li>Second item</li>
+<li>Third item<ul>
+<li>Indented item</li>
+<li>Indented item</li>
+</ul>
+</li>
+<li>Fourth item</li>
+</ul>
+<h3 id="在列表中嵌套其他元素">在列表中嵌套其他元素<a class="headerlink" href="#在列表中嵌套其他元素" title="Permanent link"></a></h3>
+<p><strong>段落</strong></p>
+<ul>
+<li>This is the first list item.</li>
+<li>
+<p>Here's the second list item.</p>
+<p>I need to add another paragraph below the second list item.</p>
+</li>
+<li>
+<p>And here's the third list item.</p>
+</li>
+</ul>
+<p><strong>引用块</strong></p>
+<ul>
+<li>This is the first list item.</li>
+<li>
+<p>Here's the second list item.</p>
+<blockquote>
+<p>A blockquote would look great below the second list item.</p>
+</blockquote>
+</li>
+<li>
+<p>And here's the third list item.</p>
+</li>
+</ul>
+<p><strong>代码块</strong></p>
+<ol>
+<li>Open the file.</li>
+<li>
+<p>Find the following code block on line 21:</p>
+<div class="highlight"><pre><span></span><code>&amp;lt;html&gt;
+  &amp;lt;head&gt;
+    &amp;lt;title&gt;Test&amp;lt;/title&gt;
+  &amp;lt;/head&gt;
+</code></pre></div>
+</li>
+<li>
+<p>Update the title to match the name of your website.</p>
+</li>
+</ol>
+<p><strong>图片</strong></p>
+<ol>
+<li>Open the file containing the Linux mascot.</li>
+<li>
+<p>Marvel at its beauty.</p>
+<p><img alt="alt text" src="picture/folder.png"/></p>
+</li>
+<li>
+<p>Close the file.</p>
+</li>
+</ol>
+<p><strong>列表</strong></p>
+<ol>
+<li>First item</li>
+<li>Second item</li>
+<li>Third item<ul>
+<li>Indented item</li>
+<li>Indented item</li>
+</ul>
+</li>
+<li>Fourth item</li>
+</ol>
+<h2 id="html-列表语法">html 列表语法<a class="headerlink" href="#html-列表语法" title="Permanent link"></a></h2>
+<p><strong>有序列表1</strong></p>
+<ol>
+<li>First item</li>
+<li>Second item</li>
+<li>Third item</li>
+<li>Fourth item</li>
+</ol>
+<p><strong>有序列表2</strong></p>
+<ol>
+<li>First item</li>
+<li>Second item</li>
+<li>Third item</li>
+<li>Fourth item</li>
+</ol>
+<p><strong>有序列表3</strong></p>
+<ol>
+<li>First item</li>
+<li>Second item</li>
+<li>Third item</li>
+<li>Fourth item</li>
+</ol>
+<p><strong>有序列表4</strong></p>
+<ol>
+<li>First item</li>
+<li>Second item</li>
+<li>Third item
+<ol>
+<li>Indented item</li>
+<li>Indented item</li>
+</ol>
+</li>
+<li>Fourth item</li>
+</ol>
+<p><strong>无序列表1</strong></p>
+<ul>
+<li>First item</li>
+<li>Second item</li>
+<li>Third item</li>
+<li>Fourth item</li>
+</ul>
+<p><strong>无序列表2</strong></p>
+<ul>
+<li>First item</li>
+<li>Second item</li>
+<li>Third item</li>
+<li>Fourth item</li>
+</ul>
+<p><strong>无序列表3</strong></p>
+<ul>
+<li>First item</li>
+<li>Second item</li>
+<li>Third item</li>
+<li>Fourth item</li>
+</ul>
+<p><strong>无序列表4</strong></p>
+<ul>
+<li>First item</li>
+<li>Second item</li>
+<li>Third item
+<ul>
+<li>Indented item</li>
+<li>Indented item</li>
+</ul>
+</li>
+<li>Fourth item</li>
+</ul>
+<h1 id="代码语法">代码语法<a class="headerlink" href="#代码语法" title="Permanent link"></a></h1>
+<h2 id="markdown语法">markdown语法<a class="headerlink" href="#markdown语法" title="Permanent link"></a></h2>
+<p>At the command prompt, type <code>nano</code>.</p>
+<p><strong>转义反引号</strong></p>
+<p><code>Use `code` in your Markdown file.</code></p>
+<p><strong>代码块</strong></p>
+<div class="highlight"><pre><span></span><code>&amp;lt;html&gt;
+  &amp;lt;head&gt;
+  &amp;lt;/head&gt;
+&amp;lt;/html&gt;
+</code></pre></div>
+<h2 id="html语法">html语法<a class="headerlink" href="#html语法" title="Permanent link"></a></h2>
+<p>At the command prompt, type <code>nano</code>.</p>
+<p><strong>转义反引号</strong></p>
+<p><code>Use <code>code</code> in your Markdown file.</code></p>
+<h1 id="markdown分隔线">markdown分隔线<a class="headerlink" href="#markdown分隔线" title="Permanent link"></a></h1>
+<p><strong>星号分隔线</strong></p>
+<hr/>
+<p><strong>破折号分隔线</strong></p>
+<hr/>
+<p><strong>下划线分隔线</strong></p>
+<hr/>
+<p>end</p>
+<h1 id="markdown连接语法">markdown连接语法<a class="headerlink" href="#markdown连接语法" title="Permanent link"></a></h1>
+<p>这是一个链接 <a href="https://markdown.com.cn">Markdown语法</a>。</p>
+<p><strong>给链接增加title</strong></p>
+<p>这是一个链接 <a href="https://markdown.com.cn" title="最好的markdown教程">Markdown语法</a>。</p>
+<p>对应的HTML代码：<a href="超链接地址" title="超链接title">超链接显示名</a></p>
+<p><strong>网址和Email地址</strong></p>
+<p><a href="https://markdown.com.cn">https://markdown.com.cn</a></p>
+<p><a href="mailto:fake@example.com">fake@example.com</a></p>
+<p><strong>带格式化的链接</strong></p>
+<p>I love supporting the <strong><a href="https://eff.org">EFF</a></strong>.</p>
+<p>This is the <em><a href="https://www.markdownguide.org">Markdown Guide</a></em>.</p>
+<p>See the section on <a href="#markdown分隔线"><code>code</code></a>.</p>
+<p><strong>引用类型连接</strong></p>
+<p>我推荐你读 <a href="https://en.wikipedia.org/wiki/Hobbit#Lifestyle" title="Hobbit lifestyles">霍比特人</a> 这本书。</p>
+<p>我推荐你读 <a href="https://en.wikipedia.org/wiki/Hobbit#Lifestyle" title="Hobbit lifestyles">霍比特人</a> 这本书。</p>
+<h1 id="markdown图片语法">markdown图片语法<a class="headerlink" href="#markdown图片语法" title="Permanent link"></a></h1>
+<p><img alt="这是图片" src="picture/folder.png" title="Magic Gardens"/></p>
+<p>对应的HTML代码：</p>
+<p><img alt="图片alt" src="picture/folder.png" title="图片title"/></p>
+<p><strong>链接图片</strong></p>
+<p><a href="https://markdown.com.cn"><img alt="沙漠中的岩石图片" src="picture/folder.png" title="Shiprock"/></a></p>
+<h1 id="markdown转义字符语法">markdown转义字符语法<a class="headerlink" href="#markdown转义字符语法" title="Permanent link"></a></h1>
+<p>* Without the backslash, this would be a bullet in an unordered list：\ 、 ` 、 *  、  ` 、  _ 、  {} 、  { 、  } 、  <script type="math/tex; mode=display">] 、  \[ 、 </script> 、 <script type="math/tex">) 、 \( 、 </script> 、 # 、 + 、 - 、  - 、  . 、  ! 、  | 、  .</p>
+<p><a href="http://images.google.com/images?num=30&amp;q=larry+bird
+" title="特殊字符自动转义">特殊字符自动转义</a></p>
+<h1 id="markdown-内嵌-html-标签">Markdown 内嵌 HTML 标签<a class="headerlink" href="#markdown-内嵌-html-标签" title="Permanent link"></a></h1>
+<p>This <strong>word</strong> is bold. This <em>word</em> is italic.</p>
+<p><strong>区块标签</strong></p>
+<p>This is a regular paragraph.</p>
+<table>
+<tr>
+<td>Foo</td>
+</tr>
+</table>
+<p>This is another regular paragraph.</p>
+<h1 id="markdown表格">markdown表格<a class="headerlink" href="#markdown表格" title="Permanent link"></a></h1>
+<p><strong>默认</strong></p>
+<table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Header</td>
+<td>Title</td>
+</tr>
+<tr>
+<td>Paragraph</td>
+<td>Text</td>
+</tr>
+</tbody>
+</table>
+<p><strong>默认-单元格宽度不一致</strong></p>
+<table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Header</td>
+<td>Title</td>
+</tr>
+<tr>
+<td>Paragraph</td>
+<td>Text</td>
+</tr>
+</tbody>
+</table>
+<p><strong>左对齐表格</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Syntax</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Header</td>
+<td style="text-align: left;">Title</td>
+</tr>
+<tr>
+<td style="text-align: left;">Paragraph</td>
+<td style="text-align: left;">Text</td>
+</tr>
+</tbody>
+</table>
+<p><strong>右对齐表格</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Syntax</th>
+<th style="text-align: right;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">Header</td>
+<td style="text-align: right;">Title</td>
+</tr>
+<tr>
+<td style="text-align: right;">Paragraph</td>
+<td style="text-align: right;">Text</td>
+</tr>
+</tbody>
+</table>
+<p><strong>中心对齐</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Syntax</th>
+<th style="text-align: center;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Header</td>
+<td style="text-align: center;">Title</td>
+</tr>
+<tr>
+<td style="text-align: center;">Paragraph</td>
+<td style="text-align: center;">Text</td>
+</tr>
+</tbody>
+</table>
+<p><strong>格式化表格中的文字</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Syntax</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Header</code></td>
+<td style="text-align: left;"><a href="https://markdown.com.cn">https://markdown.com.cn</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://markdown.com.cn">Markdown语法</a></td>
+<td style="text-align: left;">Text</td>
+</tr>
+</tbody>
+</table>
+<h1 id="围栏代码块">围栏代码块<a class="headerlink" href="#围栏代码块" title="Permanent link"></a></h1>
+<h2 id="三个反引号">三个反引号（```）<a class="headerlink" href="#三个反引号" title="Permanent link"></a></h2>
+<p><strong>text的</strong></p>
+<div class="highlight"><pre><span></span><code>这是一段简短的文本。。。红红火火恍恍惚惚哈哈哈哈哈哈哈哈哈哈哈哈哈哈// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相
+</code></pre></div>
+<p><strong>json</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"firstName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"John"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"lastName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Smith"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"age"</span><span class="p">:</span><span class="w"> </span><span class="mi">25</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>c的</strong></p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Hello, World!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span><span class="c1">// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>c++的</strong></p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Hello, World!"</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="c1">// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>cpp的</strong></p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Hello, World!"</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="c1">// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>java的</strong></p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">HelloWorld</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Hello, World!"</span><span class="p">);</span><span class="c1">// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>python的</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="s2">"Hello, World!"</span><span class="p">)</span><span class="c1"># 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相</span>
+</code></pre></div>
+<p><strong>html的</strong></p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">"zh-CN"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">"UTF-8"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Hello World<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Hello, World!<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div>
+<h2 id="三个波浪号">三个波浪号（<sub>~</sub>）<a class="headerlink" href="#三个波浪号" title="Permanent link"></a></h2>
+<p><strong>text的</strong></p>
+<div class="highlight"><pre><span></span><code>这是一段简短的文本。。。红红火火恍恍惚惚哈哈哈哈哈哈哈哈哈哈哈哈哈哈// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相
+</code></pre></div>
+<p><strong>json</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"firstName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"John"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"lastName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Smith"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"age"</span><span class="p">:</span><span class="w"> </span><span class="mi">25</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>c的</strong></p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Hello, World!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>c++的</strong></p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Hello, World!"</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="c1">// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>cpp的</strong></p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Hello, World!"</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="c1">// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>java的</strong></p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">HelloWorld</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Hello, World!"</span><span class="p">);</span><span class="c1">// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>python的</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="s2">"Hello, World!"</span><span class="p">)</span><span class="c1"># 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相// 参数: 每转脉冲数, 减速比, A相领先B相</span>
+</code></pre></div>
+<p><strong>html的</strong></p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">"zh-CN"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">"UTF-8"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Hello World<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Hello, World!<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div>
+<h1 id="markdown-脚注">markdown 脚注<a class="headerlink" href="#markdown-脚注" title="Permanent link"></a></h1>
+<p>Here's a simple footnote,<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> and here's a longer one.<sup id="fnref:bignote"><a class="footnote-ref" href="#fn:bignote">2</a></sup></p>
+<p>Indent paragraphs to include them in the footnote.</p>
+<p><code>{ my code }</code></p>
+<p>Add as many paragraphs as you like.</p>
+<h1 id="markdown标题编号">markdown标题编号<a class="headerlink" href="#markdown标题编号" title="Permanent link"></a></h1>
+<h2 id="custom-id">My Great Heading<a class="headerlink" href="#custom-id" title="Permanent link"></a></h2>
+<h2 id="custom-id2">My Great Heading</h2>
+<p><strong>连接到标题id</strong><a href="#custom-id">custom-id</a></p>
+<p><a href="#custom-id2">Heading IDs</a></p>
+<h1 id="markdown定义列表">markdown定义列表<a class="headerlink" href="#markdown定义列表" title="Permanent link"></a></h1>
+<h2 id="markdown语法_1">markdown语法<a class="headerlink" href="#markdown语法_1" title="Permanent link"></a></h2>
+<dl>
+<dt>First Term  </dt>
+<dd>
+<p>This is the definition of the first term.</p>
+</dd>
+<dt>Second Term  </dt>
+<dd>
+<p>This is one definition of the second term.  </p>
+</dd>
+<dd>
+<p>This is another definition of the second term.</p>
+</dd>
+</dl>
+<h2 id="html">html<a class="headerlink" href="#html" title="Permanent link"></a></h2>
+<dl>
+<dt>First Term</dt>
+<dd>This is the definition of the first term.</dd>
+<dt>Second Term</dt>
+<dd>This is one definition of the second term. </dd>
+<dd>This is another definition of the second term.</dd>
+</dl>
+<h1 id="markdown删除线">markdown删除线<a class="headerlink" href="#markdown删除线" title="Permanent link"></a></h1>
+<p><del>世界是平坦的。</del> 我们现在知道世界是圆的。</p>
+<h2 id="markdown任务列表语法">markdown任务列表语法<a class="headerlink" href="#markdown任务列表语法" title="Permanent link"></a></h2>
+<ul class="task-list">
+<li class="task-list-item"><input checked="" type="checkbox"/> Write the press release</li>
+<li class="task-list-item"><input type="checkbox"/> Update the website</li>
+<li class="task-list-item"><input type="checkbox"/> Contact the media</li>
+</ul>
+<h1 id="markdown-使用-emoji-表情">Markdown 使用 Emoji 表情<a class="headerlink" href="#markdown-使用-emoji-表情" title="Permanent link"></a></h1>
+<h2 id="复制和粘贴表情符号">复制和粘贴表情符号<a class="headerlink" href="#复制和粘贴表情符号" title="Permanent link"></a></h2>
+<p>✅</p>
+<p>🥹</p>
+<p>🤍</p>
+<h2 id="使用表情符号简码">使用表情符号简码<a class="headerlink" href="#使用表情符号简码" title="Permanent link"></a></h2>
+<p>去露营了！ ⛺ 很快回来。</p>
+<p>真好笑！ 😂</p>
+<p>😂</p>
+<p>😍</p>
+<h1 id="自动网址连接">自动网址连接<a class="headerlink" href="#自动网址连接" title="Permanent link"></a></h1>
+<p><a href="http://www.example.com">http://www.example.com</a></p>
+<p>禁用自动URL连接</p>
+<p><code>http://www.example.com</code></p>
+<h1 id="变通">变通<a class="headerlink" href="#变通" title="Permanent link"></a></h1>
+<h2 id="markdown下滑线">markdown下滑线<a class="headerlink" href="#markdown下滑线" title="Permanent link"></a></h2>
+<p>一些文字 <ins>将被加下划线</ins>。</p>
+<h2 id="markdown缩进-tab">markdown缩进（Tab）<a class="headerlink" href="#markdown缩进-tab" title="Permanent link"></a></h2>
+<p>    这是一个缩进的段落。</p>
+<h2 id="markdown-文字居中">Markdown 文字居中<a class="headerlink" href="#markdown-文字居中" title="Permanent link"></a></h2>
+<p style="text-align:center">这段文字居中显示。</p>
+<h2 id="markdown-文字颜色">Markdown 文字颜色<a class="headerlink" href="#markdown-文字颜色" title="Permanent link"></a></h2>
+<p><font color="red">这段文字是红色的！</font></p>
+<p style="color:blue">这段文字是蓝色的。</p>
+<h2 id="markdown-注释">Markdown 注释<a class="headerlink" href="#markdown-注释" title="Permanent link"></a></h2>
+<p>这是可见的段落。</p>
+<p>这是另一个可见的段落。</p>
+<h2 id="markdown-警告">Markdown 警告<a class="headerlink" href="#markdown-警告" title="Permanent link"></a></h2>
+<blockquote>
+<p>⚠️ <strong>警告：</strong> 不要按下大红色按钮！</p>
+<p>📝 <strong>注意：</strong> 日出很美。</p>
+<p>💡 <strong>提示：</strong> 记得珍惜生活中的小事。</p>
+</blockquote>
+<h2 id="markdown-调整图片大小">Markdown 调整图片大小<a class="headerlink" href="#markdown-调整图片大小" title="Permanent link"></a></h2>
+<p><img alt="alt text" src="picture/live_short.png" style=" width: 200px; height: 100px;"/></p>
+<h2 id="markdown-图片标题">Markdown 图片标题<a class="headerlink" href="#markdown-图片标题" title="Permanent link"></a></h2>
+<p>1、</p>
+<figure>
+<img alt="描述文本" src="picture/live_short.png"/>
+<figcaption>这是一张描述图片。</figcaption>
+</figure>
+<p>2、</p>
+<p><img alt="描述文本" src="picture/live_short.png"/><br/>
+<em>这是一张描述图片。</em></p>
+<h2 id="markdown-新标签打开链接">Markdown 新标签打开链接<a class="headerlink" href="#markdown-新标签打开链接" title="Permanent link"></a></h2>
+<p><a href="https://markdown.com.cn" target="_blank">学习 Markdown！</a></p>
+<h2 id="markdown-符号-特殊字符">Markdown 符号（特殊字符）<a class="headerlink" href="#markdown-符号-特殊字符" title="Permanent link"></a></h2>
+<p>版权 (©) — ©</p>
+<p>注册商标 (®) — ®</p>
+<p>商标 (™) — ™</p>
+<p>欧元 (€) — €</p>
+<p>左箭头 (←) — ←</p>
+<p>上箭头 (↑) — ↑</p>
+<p>右箭头 (→) — →</p>
+<p>下箭头 (↓) — ↓</p>
+<p>度数 (°) — °</p>
+<p>圆周率 (π) — π</p>
+<h2 id="markdown-表格格式">Markdown 表格格式<a class="headerlink" href="#markdown-表格格式" title="Permanent link"></a></h2>
+<p><strong>表格内换行</strong></p>
+<table>
+<thead>
+<tr>
+<th>语法</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>换行</td>
+<td>第一段。<br/><br/>第二段。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>表格内列表</strong></p>
+<table>
+<thead>
+<tr>
+<th>语法</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>列表</td>
+<td><ul><li>项目一</li><li>项目二</li></ul></td>
+</tr>
+</tbody>
+</table>
+<h2 id="markdown-目录">Markdown 目录<a class="headerlink" href="#markdown-目录" title="Permanent link"></a></h2>
+<h3 id="目录">目录<a class="headerlink" href="#目录" title="Permanent link"></a></h3>
+<ul>
+<li><a href="#变通">警告</a> </li>
+<li><a href="#markdown-调整图片大小">调整图片大小</a> </li>
+<li><a href="#markdown-新标签打开链接">新标签打开链接</a> </li>
+<li><a href="#markdown-文字颜色">更改文字颜色</a> </li>
+</ul>
+<h2 id="markdown-插入视频">Markdown 插入视频<a class="headerlink" href="#markdown-插入视频" title="Permanent link"></a></h2>
+<p>markdown：</p>
+<p><a href="https://www.bing.com/videos/riverview/relatedvideo?q=%e8%a7%86%e9%a2%91&amp;&amp;mid=C34F22D210818962ED02C34F22D210818962ED02&amp;FORM=VAMGZC"><img alt="视频预览" src="picture/live_short.png"/></a></p>
+<p>html：</p>
+<a href="https://www.bilibili.com/video/BV1ATwTzUEQ4/?spm_id_from=333.1007.tianma.3-3-9.click" target="_blank"><img alt="视频预览" src='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 112"%3E%3Crect width="200" height="112" fill="%233366cc"/%3E%3Ctext x="100" y="56" text-anchor="middle" dy=".3em" fill="white"%3EB站视频%3C/text%3E%3C/svg%3E' style="max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);"/></a>
+<div class="footnote">
+<hr/>
+<ol>
+<li id="fn:1">
+<p>This is the first footnote. <a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">↩</a></p>
+</li>
+<li id="fn:bignote">
+<p>Here's one with multiple paragraphs and code.</p>
+<p>Indent paragraphs to include them in the footnote.</p>
+<p><code>{ my code }</code></p>
+<p>Add as many paragraphs as you like. <a class="footnote-backref" href="#fnref:bignote" title="Jump back to footnote 2 in the text">↩</a></p>
+</li>
+</ol>
+</div>
+    </article>
+</body>
+</html>
